@@ -68,7 +68,7 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# 3) 用户与密码（上游语义：用户与 root 同密码）
+# 3) 用户与密码（仅普通用户，锁定 root）
 # ---------------------------------------------------------------------------
 if ! id "$USERNAME" >/dev/null 2>&1; then
   log "创建用户: $USERNAME（加入 sudo 组）"
@@ -84,9 +84,14 @@ if [[ -z "${ROOTFS_PASSWORD:-}" ]]; then
   ROOTFS_PASSWORD="password"
 fi
 printf '%s:%s\n' "$USERNAME" "$ROOTFS_PASSWORD" | chpasswd
-printf 'root:%s\n' "$ROOTFS_PASSWORD" | chpasswd
+passwd -l root
 rm -f /root/build.pw
-log "已设置 $USERNAME 与 root 的密码"
+log "Configured local sudo user and locked root login"
+if dpkg-query -W -f='${Status}' openssh-server 2>/dev/null | grep -q "install ok installed"; then
+  systemctl disable ssh.service ssh.socket || true
+  systemctl mask ssh.service ssh.socket
+  rm -f /etc/ssh/ssh_host_*key*
+fi
 
 # ---------------------------------------------------------------------------
 # 4) 网络

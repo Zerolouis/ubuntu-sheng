@@ -16,7 +16,7 @@ wget
 curl
 ca-certificates
 network-manager
-openssh-server
+openssh-client
 wpasupplicant
 dbus
 chrony

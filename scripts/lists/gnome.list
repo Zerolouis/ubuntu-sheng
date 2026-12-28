@@ -11,3 +11,7 @@ gnome-tweaks
 xdg-desktop-portal-gnome
 gdm3
 pipewire-alsa
+fonts-noto-cjk
+language-pack-zh-hans
+language-pack-gnome-zh-hans
+ibus-libpinyin
